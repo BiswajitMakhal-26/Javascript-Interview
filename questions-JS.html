@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Interview Questions Guide</title>
+    <style>
+        :root {
+            --primary-color: #f7df1e;
+            --text-color: #333333;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --accent-color: #0056b3;
+            --border-color: #e1e4e8;
+            --code-bg: #2d2d2d;
+            --code-color: #f8f8f2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            border-top: 5px solid var(--primary-color);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .section-title {
+            background: var(--accent-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin: 40px 0 20px;
+            font-size: 1.5rem;
+            display: inline-block;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+        }
+
+        .question {
+            font-size: 1.25rem;
+            color: #1a1a1a;
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .answer {
+            color: #4a4a4a;
+            font-size: 1.05rem;
+        }
+
+        .answer p {
+            margin-bottom: 12px;
+        }
+
+        .answer strong {
+            color: #2c3e50;
+            background: #f0f4f8;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        code {
+            background: #f0f0f0;
+            color: #d63384;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95em;
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: var(--code-color);
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>JavaScript Interview Guide</h1>
+        <p class="subtitle">Complete Collection: Beginner to Advanced (In-Depth Analysis)</p>
+    </header>
+
+    <!-- Part 1: Beginner Level -->
+    <h2 class="section-title">Part 1: Beginner Level</h2>
+
+    <div class="question-card">
+        <div class="question">1. What is the difference between var, let, and const?</div>
+        <div class="answer">
+            <ul>
+                <li><strong>var:</strong> এটা পুরনো পদ্ধতি (ES5)। এটা Function Scoped। মানে কোনো if ব্লক বা লুপের ভেতরে var দিয়ে ভেরিয়েবল বানালে সেটা ব্লকের বাইরে থেকেও অ্যাক্সেস করা যায়। এছাড়া একই ভেরিয়েবল একাধিকবার রি-ডিক্লেয়ার করা যায়, যা অনেক সময় বাগকে ডেকে আনে।</li>
+                <li><strong>let:</strong> এটা ES6-এ এসেছে এবং Block Scoped {}। মানে কার্লি ব্রেসের বাইরে কাজ করে না। এর মান পরবর্তীতে পরিবর্তন (Re-assign) করা যায়, কিন্তু একই স্কোপে দ্বিতীয়বার let দিয়ে ডিক্লেয়ার করা যায় না।</li>
+                <li><strong>const:</strong> এটাও Block Scoped। কিন্তু এর মান একবার অ্যাসাইন করলে আর সরাসরি পরিবর্তন (Re-assign) করা যায় না। তবে অবজেক্ট বা অ্যারের প্রোপার্টি মডিফাই করা যায়।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">2. What is the difference between == and ===?</div>
+        <div class="answer">
+            <p><strong>== (Loose Equality):</strong> এটা শুধু Value চেক করে। যদি ডেটা টাইপ আলাদা হয়, তবে JavaScript নিজে থেকেই টাইপ কনভার্সন (Type Coercion) করে মান মেলানোর চেষ্টা করে। যেমন: <code>'5' == 5</code> সত্য (true) দেবে।</p>
+            <p><strong>=== (Strict Equality):</strong> এটা Value এবং Data Type দুটোই কঠোরভাবে চেক করে। টাইপ আলাদা হলে সরাসরি false দেয়। যেমন: <code>'5' === 5</code> মিথ্যা (false) দেবে। ইন্টারভিউতে সবসময় === ব্যবহারের পরামর্শ দেওয়া ভালো।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">3. What are Primitive and Non-Primitive data types?</div>
+        <div class="answer">
+            <p><strong>Primitive Types:</strong> এগুলো সরাসরি মেমোরিতে তাদের মান (Value) স্টোর করে এবং এগুলো ইমিউটেবল (Immutable)। উদাহরণ: String, Number, Boolean, Undefined, Null, BigInt, Symbol।</p>
+            <p><strong>Non-Primitive (Reference) Types:</strong> এগুলো মেমোরিতে রেফারেন্স (অ্যাড্রেস) স্টোর করে। উদাহরণ: Object, Array, Function। একটা অবজেক্ট অন্য ভেরিয়েবলে অ্যাসাইন করলে রেফারেন্স কপি হয়, আসল ডেটা ডুপ্লিকেট হয় না।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">4. What is Hoisting in JavaScript?</div>
+        <div class="answer">
+            <p>সহজ কথায়, কোড রান হওয়ার আগে JavaScript ইঞ্জিন যখন কম্পাইলেশন/মেমোরি অ্যালোকেশন ফেজে থাকে, তখন সব ভেরিয়েবল এবং ফাংশন ডিক্লারেশনকে তাদের স্কোপের একদম শীর্ষে (Top) নিয়ে যায়।</p>
+            <ul>
+                <li><code>var</code> হোইস্টেড হয় এবং শুরুতে এর ভ্যালু undefined থাকে।</li>
+                <li><code>let</code> এবং <code>const</code> ও হোইস্টেড হয়, কিন্তু ইনিশিয়ালাইজেশন লাইনের আগে সেগুলোকে অ্যাক্সেস করতে গেলে Temporal Dead Zone (TDZ)-এর কারণে ReferenceError দেয়।</li>
+                <li>রেগুলার ফাংশন ডিক্লারেশন সম্পূর্ণভাবে হোইস্টেড হয়, তাই ফাংশন ডিফাইন করার আগেই কল করা যায়।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">5. What is the difference between Regular Functions and Arrow Functions?</div>
+        <div class="answer">
+            <ul>
+                <li><strong>Syntax:</strong> অ্যারো ফাংশনের সিনট্যাক্স ছোট ও ক্লিন <code>() => {}</code>।</li>
+                <li><strong>this Binding:</strong> রেগুলার ফাংশনের নিজস্ব this কনটেক্সট থাকে (যে ফাংশনটি কল করে তার ওপর নির্ভর করে)। কিন্তু অ্যারো ফাংশনের নিজস্ব কোনো this থাকে না; এটি তার চারপাশের প্যারেন্ট স্কোপ (Lexical Scope) থেকে this-এর মান নেয়।</li>
+                <li><strong>Constructors:</strong> রেগুলার ফাংশনকে <code>new</code> কিওয়ার্ড দিয়ে কনস্ট্রাক্টর হিসেবে ব্যবহার করা যায়, কিন্তু অ্যারো ফাংশন দিয়ে অবজেক্ট ইনস্ট্যান্স তৈরি করা যায় না।</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Part 2: Intermediate Level -->
+    <h2 class="section-title">Part 2: Intermediate Level</h2>
+
+    <div class="question-card">
+        <div class="question">6. What is a Closure and where is it used in real life?</div>
+        <div class="answer">
+            <p>যখন কোনো ইনার (ভেতরের) ফাংশন তার আউটার (বাইরের) ফাংশনের এক্সিকিউশন শেষ হয়ে যাওয়ার পরেও বাইরের ফাংশনের ভেরিয়েবলগুলোকে মনে রাখতে এবং অ্যাক্সেস করতে পারে, তখন তাকে Closure বলে।</p>
+            <p><strong>রিয়েল লাইফ ব্যবহার:</strong></p>
+            <ul>
+                <li>Data Privacy / Encapsulation: ক্লাসের মতো করে প্রাইভেট ভেরিয়েবল তৈরি করতে, যা বাইরে থেকে সরাসরি মডিফাই করা যাবে না।</li>
+                <li>ফাংশন ফ্যাক্টরি বা কারিয়িং (Currying) তৈরিতে।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">7. What is the difference between null and undefined?</div>
+        <div class="answer">
+            <p><strong>undefined:</strong> এর মানে হলো ভেরিয়েবল ডিক্লেয়ার করা হয়েছে, কিন্তু এখনও কোনো মান অ্যাসাইন করা হয়নি (JavaScript ইঞ্জিন অটোমেটিক এই মান দেয়)।</p>
+            <p><strong>null:</strong> এটি একটি ভ্যালু, যা ডেভেলপার ইচ্ছাকৃতভাবে অ্যাসাইন করে বোঝায় যে এখানে কোনো মান বা অবজেক্ট নেই (Intentional absence of value)।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">8. How does the this keyword work in JavaScript?</div>
+        <div class="answer">
+            <p>JavaScript-এ this কী পয়েন্ট করবে তা নির্ভর করে ফাংশনটি কোথায় এবং কীভাবে কল করা হচ্ছে তার ওপর:</p>
+            <ul>
+                <li><strong>Global Context:</strong> ব্রাউজারে window অবজেক্টকে পয়েন্ট করে।</li>
+                <li><strong>Object Method:</strong> কোনো অবজেক্টের মেথডের ভেতরে this কল করলে তা ওই নির্দিষ্ট অবজেক্টকে বোঝায়।</li>
+                <li><strong>Standalone Function:</strong> নরমাল ফাংশনে window (বা Strict Mode-এ undefined) থাকে।</li>
+                <li><strong>Event Handlers:</strong> DOM ইভেন্টে যে উপাদানের ওপর ইভেন্ট ট্রিগার হয়েছে, this তাকে পয়েন্ট করে।</li>
+                <li><strong>Arrow Functions:</strong> নিজস্ব কোনো this নেই, লেক্সিক্যাল স্কোপের this ব্যবহার করে।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">9. What is Callback Hell and how do Promises solve it?</div>
+        <div class="answer">
+            <p><strong>Callback Hell:</strong> একটার ভেতর আরেকটা নেস্টেড অ্যাসিনক্রোনাস কলব্যাক লিখতে লিখতে কোড যখন পিরামিড আকারে জটিল হয়ে যায় (Pyramid of Doom), তখন রিডেবিলিটি ও এরর হ্যান্ডলিং খুব কঠিন হয়ে পড়ে।</p>
+            <p><strong>Promise:</strong> Promise এই সমস্যা মেটায় মেথড চেইনিং (<code>.then()</code> এবং <code>.catch()</code>) ব্যবহার করে ফ্ল্যাট স্ট্রাকচার দেওয়ার মাধ্যমে। পরবর্তীতে async/await এসে কোডকে আরও রিডেবল এবং সিঙ্ক্রোনাস কোডের মতো করে দেয়।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">10. What is the difference between call(), apply(), and bind()?</div>
+        <div class="answer">
+            <p>এই তিনটি মেথডই ফাংশনের ভেতরে this-এর ভ্যালু ম্যানুয়ালি সেট করতে ব্যবহৃত হয়।</p>
+            <ul>
+                <li><strong>call():</strong> ফাংশনটি সাথে সাথে রান করায় এবং আর্গুমেন্টগুলো কমা দিয়ে আলাদা করে নেয় <code>fn.call(obj, arg1, arg2)</code>।</li>
+                <li><strong>apply():</strong> ফাংশনটি সাথে সাথে রান করায়, কিন্তু আর্গুমেন্টগুলো একটি অ্যারে হিসেবে নেয় <code>fn.apply(obj, [arg1, arg2])</code>।</li>
+                <li><strong>bind():</strong> ফাংশনটি তাৎক্ষণিক রান করায় না; বরং নির্দিষ্ট this বাইন্ড করা একটি নতুন ফাংশন রিটার্ন করে, যা পরে সুবিধাজনক সময়ে কল করা যায়।</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Part 3: Advanced Level -->
+    <h2 class="section-title">Part 3: Advanced Level</h2>
+
+    <div class="question-card">
+        <div class="question">11. How does the JavaScript Event Loop work?</div>
+        <div class="answer">
+            <p>JavaScript হলো Single-threaded, অর্থাৎ এটি একবারে একটি কাজ করতে পারে। অ্যাসিনক্রোনাস কাজ সামলানোর জন্য Event Loop কাজ করে:</p>
+            <ul>
+                <li><strong>Call Stack:</strong> সব সিঙ্ক্রোনাস কোড এখানে একের পর এক এক্সিকিউট হয়।</li>
+                <li><strong>Web APIs / Node APIs:</strong> টাইমার, নেটওয়ার্ক রিকোয়েস্ট (fetch), DOM ইভেন্ট ইত্যাদি ব্যাকগ্রাউন্ডে হ্যান্ডেল হয়।</li>
+                <li><strong>Microtask Queue:</strong> Promise resolution (.then, await) এখানে জমা হয় (এর প্রায়োরিটি বেশি)।</li>
+                <li><strong>Callback Queue (Macrotask):</strong> setTimeout, setInterval ইত্যাদি এখানে জমা হয়।</li>
+            </ul>
+            <p><strong>Event Loop-এর কাজ:</strong> এটি সার্বক্ষণিক লক্ষ্য রাখে Call Stack খালি আছে কি না। Call Stack খালি হলেই প্রথমে Microtask Queue এবং তারপর Callback Queue থেকে কাজগুলো তুলে Call Stack-এ পাঠিয়ে দেয়।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">12. What is the difference between Shallow Copy and Deep Copy?</div>
+        <div class="answer">
+            <p><strong>Shallow Copy:</strong> অবজেক্টের শুধু প্রথম স্তরের প্রোপার্টিগুলো কপি করে। ভেতরের নেস্টেড অবজেক্টগুলোর রেফারেন্স থেকে যায়। যেমন: <code>Object.assign()</code> বা Spread Operator (<code>{...obj}</code>)।</p>
+            <p><strong>Deep Copy:</strong> অবজেক্ট এবং তার ভেতরে থাকা সব নেস্টেড অবজেক্টের সম্পূর্ণ স্বাধীন নতুন কপি তৈরি করে। যেমন: <code>structuredClone(obj)</code> বা <code>JSON.parse(JSON.stringify(obj))</code>।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">13. What is Prototypal Inheritance?</div>
+        <div class="answer">
+            <p>JavaScript ক্লাসিক্যাল ক্লাসভিত্তিক ইনহেরিটেন্সের বদলে প্রোটোটাইপ ব্যবহার করে। প্রতিটি JavaScript অবজেক্টের একটি গোপন লিংক থাকে যাকে <code>[[Prototype]]</code> বলা হয়। যখন কোনো অবজেক্টে নির্দিষ্ট কোনো প্রোপার্টি বা মেথড খোঁজা হয় এবং না পাওয়া যায়, তখন JavaScript ইঞ্জিন তার প্রোটোটাইপ চেইনে ওপরের দিকে খুঁজতে থাকে যতক্ষণ না null পৌঁছায়।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">14. What are Debouncing and Throttling?</div>
+        <div class="answer">
+            <p>দুটোই ফাংশন এক্সিকিউশনের রেট লিমিট করার টেকনিক:</p>
+            <ul>
+                <li><strong>Debouncing:</strong> ব্যবহারকারী কাজ বন্ধ করার পর একটি নির্দিষ্ট সময় বিরতি দিয়ে ফাংশন রান করায়। যেমন: সার্চ ইনপুট বক্সে টাইপ করার সময় প্রতি ক্লিকে API কল না করে টাইপ থামার ৩০০ms পর কল করা।</li>
+                <li><strong>Throttling:</strong> একটি নির্দিষ্ট সময় ব্যবধানে সর্বোচ্চ একবারই ফাংশনটি এক্সিকিউট হতে দেয়, ব্যবহারকারী যতবারই ট্রিগার করুক না কেন। যেমন: উইন্ডো স্ক্রোল বা রিসাইজ ইভেন্ট হ্যান্ডেল করা।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">15. What is Function Currying?</div>
+        <div class="answer">
+            <p>কারিয়িং হলো এমন একটি টেকনিক যেখানে একাধিক আর্গুমেন্ট গ্রহণকারী একটি ফাংশনকে ভেঙে একাধিক একক-আর্গুমেন্ট ফাংশনের চেইনে রূপান্তর করা হয়।</p>
+            <p>উদাহরণ: <code>f(a, b, c)</code>-কে রূপান্তর করে <code>f(a)(b)(c)</code> আকারে কল করা। এটি কোড রিইউজেবিলিটি এবং কম্পোজিশনে সাহায্য করে।</p>
+        </div>
+    </div>
+
+    <!-- Part 4: Array Methods & Deep Concepts -->
+    <h2 class="section-title">Part 4: In-Depth Analysis (Loops, Memory, DOM)</h2>
+
+    <div class="question-card">
+        <div class="question">16. What is the difference between for...in, for...of, forEach(), and map()?</div>
+        <div class="answer">
+            <ul>
+                <li><strong>map():</strong> প্রতিটি এলিমেন্টের ওপর অপারেশন চালিয়ে একটি নতুন অ্যারে রিটার্ন করে (Immutable)। চেইনিং করা যায়। break কাজ করে না।</li>
+                <li><strong>forEach():</strong> প্রতিটি এলিমেন্টের জন্য একবার করে কলব্যাক রান করায়। কিছু রিটার্ন করে না (undefined)। সাইড-ইফেক্টের জন্য ব্যবহৃত হয়। break কাজ করে না।</li>
+                <li><strong>for...of (ES6):</strong> Iterable Object (Array, String, Map)-এর ভ্যালু সরাসরি পেতে ব্যবহৃত হয়। break, continue, return এবং async/await চমৎকারভাবে কাজ করে।</li>
+                <li><strong>for...in:</strong> অবজেক্টের কী (Key) বা অ্যারের ইনডেক্স পাওয়ার জন্য লুপ চালায়। অ্যারের ওপর এটি চালানো উচিত নয়।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">17. Why should you not use await inside forEach()? What is the alternative?</div>
+        <div class="answer">
+            <p><strong>সমস্যা:</strong> <code>forEach()</code> অ্যাসিঙ্ক কলব্যাককে সাপোর্ট করে না। কলব্যাকের ভেতরে <code>await</code> লিখলেও এটি কাজ শেষ করার জন্য অপেক্ষা করে না, পরের লাইনে চলে যায়।</p>
+            <p><strong>বিকল্প (সিরিয়ালি কাজের জন্য):</strong></p>
+<pre><code>for (const item of items) {
+  await processItem(item);
+}</code></pre>
+            <p><strong>বিকল্প (প্যারালাল কাজের জন্য):</strong></p>
+<pre><code>await Promise.all(items.map(async (item) => await processItem(item)));</code></pre>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">18. What is reduce() and how does it work under the hood?</div>
+        <div class="answer">
+            <p><code>reduce()</code> মেথড একটি পুরো অ্যারেকে প্রসেস করে একক একটি আউটপুটে (সংখ্যা, অবজেক্ট বা নতুন অ্যারে) রূপান্তর করে। এটি দুটি মূল উপাদান নেয়:</p>
+            <ul>
+                <li><strong>Accumulator:</strong> প্রতিটি ধাপে জমা হওয়া ফলাফল ধরে রাখে।</li>
+                <li><strong>Current Value:</strong> বর্তমান এলিমেন্ট।</li>
+            </ul>
+            <p>রিয়েল লাইফ উদাহরণ: শপিং কার্টের মোট প্রাইস হিসাব করা বা ডেটা গ্রুপিং করা।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">19. How does JavaScript Execution Context work?</div>
+        <div class="answer">
+            <p>এটি দুটি ধাপে কাজ করে:</p>
+            <ul>
+                <li><strong>Memory Creation Phase:</strong> কোড রান হওয়ার আগেই ভেরিয়েবল এবং ফাংশনের জন্য মেমোরিতে জায়গা বরাদ্দ হয়। var থাকলে undefined সেট হয়।</li>
+                <li><strong>Code Execution Phase:</strong> কোড লাইন বাই লাইন এক্সিকিউট হয় এবং ভেরিয়েবলগুলোতে আসল মান অ্যাসাইন হয়।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">20. What causes Memory Leaks in JavaScript?</div>
+        <div class="answer">
+            <ul>
+                <li><strong>Accidental Global Variables:</strong> let/const না লিখে সরাসরি ভেরিয়েবল লিখলে।</li>
+                <li><strong>Forgotten Timers:</strong> setInterval চালিয়ে দিয়ে কাজ শেষে clearInterval না করা।</li>
+                <li><strong>Detached DOM Nodes:</strong> JS অবজেক্টে DOM এলিমেন্টের রেফারেন্স রাখা, কিন্তু পেজ থেকে এলিমেন্টটি ডিলিট করে দেওয়া।</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="question-card">
+        <div class="question">21. Difference between Promise.all(), allSettled(), race(), and any()?</div>
+        <div class="answer">
+            <ul>
+                <li><strong>Promise.all():</strong> সবগুলো প্রমিজ সফল হলে রেজাল্ট দেয়। একটি ফেইল করলে পুরোটা রিজেক্ট হয় (Fail-fast)।</li>
+                <li><strong>Promise.allSettled():</strong> সফল হোক বা ফেইল করুক, সবগুলোর শেষ হওয়া পর্যন্ত অপেক্ষা করে স্ট্যাটাস রিটার্ন করে।</li>
+                <li><strong>Promise.race():</strong> সবার আগে যে প্রমিজটি শেষ হবে (সফল বা ব্যর্থ), সেটিকেই আউটপুট হিসেবে দেবে।</li>
+                <li><strong>Promise.any():</strong> সবার আগে যে প্রমিজটি সফল হবে, সেটিকে গ্রহণ করে।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">22. Event Bubbling vs Capturing vs Delegation?</div>
+        <div class="answer">
+            <ul>
+                <li><strong>Event Capturing:</strong> ইভেন্ট একদম ওপরের এলিমেন্ট থেকে নিচের দিকে টার্গেটের দিকে নামে।</li>
+                <li><strong>Event Bubbling:</strong> ইভেন্ট টার্গেট এলিমেন্ট থেকে ওপরের প্যারেন্ট এলিমেন্টগুলোর দিকে ছড়িয়ে পড়ে।</li>
+                <li><strong>Event Delegation:</strong> অনেকগুলো চাইল্ড এলিমেন্টে ইভেন্ট না লাগিয়ে কমন প্যারেন্ট এলিমেন্টে একটিমাত্র ইভেন্ট লিসেনার লাগানো।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">23. Difference between Map and WeakMap?</div>
+        <div class="answer">
+            <ul>
+                <li><strong>Map:</strong> যেকোনো ডেটা টাইপকে (Primitive/Object) কী (Key) হিসেবে রাখা যায়। ইটারেট করা যায়।</li>
+                <li><strong>WeakMap:</strong> এর Key অবশ্যই অবজেক্ট হতে হবে। গারবেজ কালেক্টর স্বয়ংক্রিয়ভাবে রেফারেন্স মুছে ফেলতে পারে, যা মেমোরি লিক রোধ করে।</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Part 5: Extra Depth (Architecture & Node Context) -->
+    <h2 class="section-title">Part 5: Advanced System & Architecture Deep Dive</h2>
+
+    <div class="question-card">
+        <div class="question">24. What is the difference between CommonJS (require) and ES Modules (import)?</div>
+        <div class="answer">
+            <ul>
+                <li><strong>CommonJS:</strong> <code>require()</code> সিঙ্ক্রোনাসলি (Synchronously) কাজ করে। এটি মূলত Node.js-এর ডিফল্ট মডিউল সিস্টেম ছিল। কোড রান করার সময় এটি মডিউল লোড করে।</li>
+                <li><strong>ES Modules (ESM):</strong> <code>import / export</code> অ্যাসিনক্রোনাসলি কাজ করে। এটি মডার্ন ব্রাউজার এবং Node.js-এর নতুন স্ট্যান্ডার্ড। এর সবচেয়ে বড় সুবিধা হলো এটি <em>Tree-shaking</em> সাপোর্ট করে (অর্থাৎ, অব্যবহৃত কোড বিল্ডের সময় বাদ দিয়ে দেয়)।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">25. What is Pass by Value vs Pass by Reference in JavaScript?</div>
+        <div class="answer">
+            <p><strong>Pass by Value:</strong> প্রিমিটিভ ডেটা টাইপ (Number, String, Boolean) কপি করে পাস করা হয়। অর্থাৎ, একটি ভেরিয়েবলের মান পরিবর্তন করলে অন্যটির ওপর কোনো প্রভাব পড়ে না।</p>
+            <p><strong>Pass by Reference:</strong> অবজেক্ট এবং অ্যারে মেমোরি অ্যাড্রেস (রেফারেন্স) শেয়ার করে। তাই ফাংশনের মাধ্যমে বা অন্য ভেরিয়েবলে অ্যাসাইন করে এর প্রোপার্টি বদলালে আসল অবজেক্টটিও পরিবর্তিত (Mutated) হয়ে যায়।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">26. What is "use strict" (Strict Mode) and why use it?</div>
+        <div class="answer">
+            <p>ফাইলের বা ফাংশনের শুরুতে <code>"use strict";</code> লিখলে জাভাস্ক্রিপ্ট কোডকে কঠোর নিয়ম মেনে চলতে বাধ্য করে।</p>
+            <ul>
+                <li>এটি সাইলেন্ট এররগুলোকে থ্রো করে (যেমন: <code>let/const/var</code> ছাড়া সরাসরি ভেরিয়েবল ডিক্লেয়ার করতে দেয় না)।</li>
+                <li>ডুপ্লিকেট প্যারামিটার নাম ব্যবহার করতে দেয় না।</li>
+                <li>কোডকে আরও সিকিউর ও অপ্টিমাইজড করে তোলে।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">27. What are Generator Functions and the 'yield' keyword?</div>
+        <div class="answer">
+            <p><strong>Generator:</strong> এটি এক বিশেষ ধরনের ফাংশন যা <code>function*</code> দিয়ে তৈরি করা হয়। সাধারণ ফাংশন কল করলে একবারে শেষ পর্যন্ত রান করে, কিন্তু জেনারেটর ফাংশনকে <code>yield</code> কিওয়ার্ড ব্যবহার করে মাঝপথে থামিয়ে (Pause) রাখা যায় এবং পরে <code>.next()</code> মেথড কল করে আবার সেখান থেকেই শুরু (Resume) করা যায়।</p>
+            <p>এটি কাস্টম ইটারেটর তৈরি করতে বা কমপ্লেক্স অ্যাসিনক্রোনাস ফ্লো কন্ট্রোল করতে ব্যবহৃত হয়।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">28. What is Type Coercion (Implicit vs Explicit)?</div>
+        <div class="answer">
+            <p>Type Coercion হলো একটি ডেটা টাইপ থেকে অন্য ডেটা টাইপে কনভার্ট হওয়ার প্রক্রিয়া।</p>
+            <ul>
+                <li><strong>Implicit Coercion:</strong> জাভাস্ক্রিপ্ট ইঞ্জিন যখন নিজে থেকেই টাইপ পরিবর্তন করে। যেমন: <code>'5' + 2</code> হয়ে যায় <code>'52'</code> (String)। আবার <code>'5' - 2</code> হয়ে যায় <code>3</code> (Number)।</li>
+                <li><strong>Explicit Coercion:</strong> ডেভেলপার যখন নিজে মেথড ব্যবহার করে টাইপ পরিবর্তন করে। যেমন: <code>Number('5')</code> বা <code>parseInt('5')</code>।</li>
+            </ul>
+        </div>
+    </div>
+    <!-- Part 6: Array & String Methods Deep Dive -->
+    <h2 class="section-title">Part 6: Array & String Methods (Deep Dive)</h2>
+
+    <div class="question-card">
+        <div class="question">29. Array-এর slice() এবং splice() এর মধ্যে আসল পার্থক্য কী?</div>
+        <div class="answer">
+            <p>ইন্টারভিউতে সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্ন এটি। সহজ কথায়:</p>
+            <ul>
+                <li><strong>slice() (কাটা):</strong> এটি অরিজিনাল অ্যারেকে নষ্ট করে না। শুধু অ্যারের একটা নির্দিষ্ট অংশ কপি করে নতুন একটা অ্যারে হিসেবে দেয়। (যেমন: কেক থেকে একটা স্লাইস কেটে নেওয়া, পুরো কেকটা ঠিকই থাকে)।</li>
+                <li><strong>splice() (জোড়া লাগানো বা বাদ দেওয়া):</strong> এটি মারাত্মক! এটি <strong>অরিজিনাল অ্যারেকেই পরিবর্তন (Mutate) করে ফেলে</strong>। এর মাধ্যমে আপনি অ্যারে থেকে কিছু ডিলিট করতে পারেন, বা মাঝখানে নতুন কিছু ঢুকিয়ে দিতে পারেন।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">30. find() এবং filter() এর কাজ তো প্রায় একই। কখন কোনটা ব্যবহার করব?</div>
+        <div class="answer">
+            <p>দুটোই কন্ডিশন চেক করে, কিন্তু আউটপুট আলাদা:</p>
+            <ul>
+                <li><strong>find():</strong> শুধু <strong>প্রথম যে আইটেমটা</strong> কন্ডিশন ম্যাচ করবে, সেটাকেই রিটার্ন করে লুপ বন্ধ করে দেবে। এটি একটা সিঙ্গল ভ্যালু বা অবজেক্ট রিটার্ন করে। (যেমন: ডাটাবেস থেকে নির্দিষ্ট একটা ID দিয়ে ইউজার খোঁজা)।</li>
+                <li><strong>filter():</strong> কন্ডিশন ম্যাচ করা <strong>সবগুলো আইটেম</strong> নিয়ে একটা সম্পূর্ণ নতুন অ্যারে বানাবে। (যেমন: শপিং সাইটে শুধু "Electronics" ক্যাটাগরির সবগুলো প্রোডাক্ট ফিল্টার করা)।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">31. JavaScript-এ "Strings are Immutable" - এর মানে কী?</div>
+        <div class="answer">
+            <p>এর মানে হলো, একবার একটা স্ট্রিং তৈরি হলে, সেটাকে মেমোরিতে আর এডিট করা যায় না।</p>
+            <p>ধরুন, <code>let name = "Hello";</code>। আপনি যদি <code>name[0] = "Y";</code> করে "Yello" বানাতে চান, কাজ হবে না, কিন্তু কোনো এররও দেবে না। </p>
+            <p>স্ট্রিংয়ের কোনো মেথড (যেমন: <code>toUpperCase()</code> বা <code>replace()</code>) চালালে সেটা অরিজিনাল স্ট্রিংকে একটুও বদলায় না, বরং পরিবর্তিত নতুন আরেকটা স্ট্রিং রিটার্ন করে।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">32. স্ট্রিং কাটার জন্য substring() আর slice() এর মধ্যে পার্থক্য কী?</div>
+        <div class="answer">
+            <p>দুটোই স্ট্রিংয়ের অংশ কেটে বের করে। কিন্তু মূল পার্থক্য হলো <strong>নেগেটিভ ইনডেক্স (Negative Index)</strong> হ্যান্ডেল করার ক্ষেত্রে:</p>
+            <ul>
+                <li><strong>slice():</strong> নেগেটিভ ইনডেক্স বোঝে। আপনি যদি <code>-1</code> দেন, সে স্ট্রিংয়ের একদম শেষ দিক থেকে গোনা শুরু করবে।</li>
+                <li><strong>substring():</strong> নেগেটিভ ভ্যালুকে সে একদম পাত্তা দেয় না, মাইনাস ভ্যালু পেলেই সেটাকে <code>0</code> ধরে নেয়।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">33. একটা অ্যারেকে পুরোপুরি খালি (Empty) করার সবচেয়ে ভালো উপায় কী?</div>
+        <div class="answer">
+            <p>অনেকেই বলবে <code>arr = []</code> করে দিতে। কিন্তু এতে একটা সমস্যা আছে। যদি এই অ্যারের রেফারেন্স অন্য কোনো ভেরিয়েবলে সেভ করা থাকে, তবে অরিজিনাল ডেটা মেমোরিতে থেকেই যাবে (Memory Leak)।</p>
+            <p><strong>সবচেয়ে ভালো উপায়:</strong> <code>arr.length = 0;</code> করে দেওয়া। এতে অ্যারেটা যেখানেই থাকুক না কেন, একদম সমূলে ফাঁকা হয়ে যাবে।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">34. some() এবং every() মেথড দুটো কখন কাজে লাগে?</div>
+        <div class="answer">
+            <p>এরা সবসময় <code>true</code> বা <code>false</code> রিটার্ন করে।</p>
+            <ul>
+                <li><strong>some():</strong> অ্যারের <strong>অন্তত একটি</strong> আইটেম যদি কন্ডিশন পূরণ করে, তবেই <code>true</code> দেবে। (যেমন: চেক করা যে লিস্টের মধ্যে অন্তত একটা প্রোডাক্ট আউট-অফ-স্টক আছে কি না)।</li>
+                <li><strong>every():</strong> অ্যারের <strong>সবগুলো আইটেমকে</strong> কন্ডিশন পূরণ করতে হবে, তবেই <code>true</code> দেবে। (যেমন: চেক করা যে ক্লাসের সব স্টুডেন্ট পাস করেছে কি না)।</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">35. split() এবং join() মেথড দুটোকে কেন একে অপরের পরিপূরক বলা হয়?</div>
+        <div class="answer">
+            <p>কারণ এরা একটা থেকে আরেকটায় কনভার্ট করতে ওস্তাদ:</p>
+            <ul>
+                <li><strong>split():</strong> একটা আস্ত স্ট্রিংকে ভেঙে টুকরো টুকরো করে একটা <strong>Array</strong> বানিয়ে দেয়।</li>
+                <li><strong>join():</strong> একটা অ্যারের সবগুলো উপাদানকে আঠা দিয়ে জোড়া লাগিয়ে আবার একটা <strong>String</strong> বানিয়ে দেয়।</li>
+            </ul>
+            <p><strong>ইন্টারভিউ ট্রিক:</strong> "hello" স্ট্রিংটাকে উল্টাবেন (reverse) কীভাবে? <br>
+            উত্তর: <code>"hello".split('').reverse().join('')</code></p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">36. নেস্টেড অ্যারে [1, [2, [3, 4]]] -কে এক লেভেলে (Flat) আনবেন কীভাবে?</div>
+        <div class="answer">
+            <p>আগে এটা করার জন্য রিড্যুস বা রিকার্সন (Recursion) ব্যবহার করে মাথা খারাপ করতে হতো। এখন ES2019-এ <strong>flat()</strong> মেথড এসেছে।</p>
+            <p>বাই ডিফল্ট <code>arr.flat()</code> শুধু ১ লেভেল পর্যন্ত ভাঙে। যদি অ্যারেটা অনেক বেশি নেস্টেড হয় (কত লেভেল তা আপনি জানেন না), তখন <code>arr.flat(Infinity)</code> ব্যবহার করতে হয়। এটা জাদুর মতো কাজ করে একদম সোজা একটা অ্যারে দিয়ে দেবে।</p>
+        </div>
+    </div>
+
+    <div class="question-card">
+        <div class="question">37. reduce() দিয়ে তো শুধু যোগ-বিয়োগ করা যায়, এর রিয়েল-লাইফ ব্যবহার কী?</div>
+        <div class="answer">
+            <p>এটা একটা ভুল ধারণা। <code>reduce()</code> সবচেয়ে পাওয়ারফুল অ্যারে মেথড। যোগ-বিয়োগ তো শুধু একটা উদাহরণ।</p>
+            <p><strong>প্র্যাকটিক্যাল ব্যবহার:</strong> "Grouping Data"। ধরুন, আপনার কাছে ১০০টা ইউজার অবজেক্ট আছে। আপনি চান তাদের 'City' অনুযায়ী গ্রুপ করতে (যেমন: কলকাতার সব ইউজার এক জায়গায়, দিল্লির ইউজার অন্য জায়গায়)। <code>reduce()</code> ব্যবহার করে আপনি খুব সহজেই ওই অ্যারেটাকে একটা অবজেক্টে রূপান্তর করতে পারেন, যেখানে প্রতিটি শহরের নাম হবে একেকটা 'Key' আর ভ্যালু হবে সেই শহরের ইউজারদের অ্যারে।</p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
